@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use app\models\Budget;
+use app\models\Mouvement;
 use flight\Engine;
 
-/**
- * Page shown after login. Placeholder until the budget pages exist.
- */
 class AccueilController
 {
     public function __construct(private Engine $app)
@@ -17,7 +16,35 @@ class AccueilController
 
     public function index(): void
     {
-        $this->app->render('accueil', ['user' => $_SESSION['user']], 'content');
+        $user = $_SESSION['user'];
+        $idUser = (int) $user['id'];
+
+        $mois = (string) ($this->app->request()->query['mois'] ?? date('Y-m'));
+        if (!preg_match('/^\d{4}-\d{2}$/', $mois)) {
+            $mois = date('Y-m');
+        }
+
+        $budgetModel = new Budget($this->app->db());
+        $mouvementModel = new Mouvement($this->app->db());
+
+        $budget = $budgetModel->trouver($idUser, $mois);
+
+        // Aujourd'hui si on est dans le mois affiché, sinon le 1er du mois
+        $dateDefaut = $mois === date('Y-m') ? date('Y-m-d') : $mois . '-01';
+
+        $erreur = $_SESSION['erreur'] ?? null;
+        unset($_SESSION['erreur']);
+
+        $this->app->render('accueil', [
+            'user' => $user,
+            'mois' => $mois,
+            'budget' => $budget,
+            'dateDefaut' => $dateDefaut,
+            'mouvements' => $budget ? $mouvementModel->listerParBudget((int) $budget['id_budget']) : [],
+            'solde' => $budget ? $budgetModel->solde((int) $budget['id_budget']) : 0,
+            'erreur' => $erreur,
+        ], 'content');
+
         $this->app->render('layouts/main', ['title' => 'Accueil']);
     }
 }
