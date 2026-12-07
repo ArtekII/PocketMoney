@@ -39,18 +39,21 @@ $filtreActif = $filtresUrl !== [];
     </div>
   </form>
 
+  <p class="epargne-totale">Épargne totale : <strong><?= $ar($epargneTotale) ?></strong></p>
+
   <h2>Par mois</h2>
   <?php if ($resume === []): ?>
     <p class="vide">Aucun budget sur cette période.</p>
   <?php else: ?>
     <table class="tableau">
-      <tr><th>Mois</th><th class="num">Budget</th><th class="num">Dépensé</th><th class="num">Solde</th><th></th></tr>
+      <tr><th>Mois</th><th class="num">Budget</th><th class="num">Dépensé</th><th class="num">Solde</th><th class="num">Épargne</th><th></th></tr>
       <?php foreach ($resume as $r): ?>
         <tr>
           <td><a href="/accueil?mois=<?= htmlspecialchars($r['date_mois']) ?>"><?= htmlspecialchars($r['date_mois']) ?></a></td>
           <td class="num"><?= $ar((int) $r['montant'] + (int) $r['report_epargne']) ?></td>
           <td class="num"><?= $ar((int) $r['depense']) ?></td>
           <td class="num <?= (int) $r['solde'] < 0 ? 'neg' : 'pos' ?>"><?= $ar((int) $r['solde']) ?></td>
+          <td class="num"><?= $r['epargne'] === null ? '<span class="hint">en cours</span>' : $ar($r['epargne']) ?></td>
           <td><?= (int) $r['cloture'] === 1 ? '<span class="badge">Clôturé</span>' : '' ?></td>
         </tr>
       <?php endforeach; ?>

@@ -45,8 +45,9 @@ class HistoriqueController
         $depenses = $mouvements->historique($idUser, $filtres, self::PAR_PAGE, ($page - 1) * self::PAR_PAGE);
 
         // ---- Per-month summary, limited to the same month range
+        $tousLesMois = (new Budget($this->app->db()))->resumeParMois($idUser);
         $resume = array_values(array_filter(
-            (new Budget($this->app->db()))->resumeParMois($idUser),
+            $tousLesMois,
             fn(array $r) => ($de === '' || $r['date_mois'] >= $de) && ($a === '' || $r['date_mois'] <= $a)
         ));
 
@@ -57,6 +58,7 @@ class HistoriqueController
             'page'     => $page,
             'pages'    => $pages,
             'resume'   => $resume,
+            'epargneTotale' => Budget::epargneTotale($tousLesMois),
         ], 'content');
 
         $this->app->render('layouts/main', ['title' => 'Historique', 'wide' => true, 'nav' => 'historique']);

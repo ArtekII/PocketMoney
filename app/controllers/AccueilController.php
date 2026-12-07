@@ -29,6 +29,8 @@ class AccueilController
 
         $budget = $budgetModel->trouver($idUser, $mois);
 
+        $moisPrecedent = Budget::moisPrecedent($mois);
+
         // Aujourd'hui si on est dans le mois affiché, sinon le 1er du mois
         $dateDefaut = $mois === date('Y-m') ? date('Y-m-d') : $mois . '-01';
 
@@ -43,6 +45,9 @@ class AccueilController
             'mouvements' => $budget ? $mouvementModel->listerParBudget((int) $budget['id_budget']) : [],
             'solde' => $budget ? $budgetModel->solde((int) $budget['id_budget']) : 0,
             'erreur' => $erreur,
+            'moisPrecedent' => $moisPrecedent,
+            'epargnePrecedente' => $budgetModel->epargneDuMois($idUser, $moisPrecedent),
+            'epargneTotale' => Budget::epargneTotale($budgetModel->resumeParMois($idUser)),
         ], 'content');
 
         $this->app->render('layouts/main', ['title' => 'Accueil', 'wide' => true, 'nav' => 'accueil']);

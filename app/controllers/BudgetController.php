@@ -29,10 +29,16 @@ class BudgetController
         $budgets = new Budget($this->app->db());
         $budget  = $budgets->trouver($idUser, $mois);
 
-        if ($budget !== null && (int) $budget['cloture'] === 1) {
+        if ($mois < date('Y-m') || ($budget !== null && (int) $budget['cloture'] === 1)) {
             $_SESSION['erreur'] = 'Ce mois est clôturé : son budget ne peut plus être modifié.';
         } else {
-            $budgets->definir($idUser, $mois, $montant);
+            // Leftover of the previous month, added only if the user ticked the box
+            $report = 0;
+            if (($data->ajouter_epargne ?? '') === '1') {
+                $report = $budgets->epargneDuMois($idUser, Budget::moisPrecedent($mois)) ?? 0;
+            }
+
+            $budgets->definir($idUser, $mois, $montant, $report);
         }
 
         $this->app->redirect('/accueil?mois=' . $mois);
