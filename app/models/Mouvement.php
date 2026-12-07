@@ -33,13 +33,19 @@ class Mouvement
         return array_map(fn($r) => $r->getData(), $rows);
     }
 
-    public function annuler(int $idMouvement, int $idUser): void
+    public function annuler(int $idMouvement, int $idUser): bool
     {
-        $this->db->runQuery(
+        $stmt = $this->db->runQuery(
             'UPDATE mouvement_monnaie SET annulee = 1
              WHERE id_mouvement = ?
-               AND id_budget IN (SELECT id_budget FROM budget_mensuel WHERE id_utilisateur = ?)',
+               AND annulee = 0
+               AND id_budget IN (
+                   SELECT id_budget FROM budget_mensuel
+                   WHERE id_utilisateur = ? AND cloture = 0
+               )',
             [$idMouvement, $idUser]
         );
+
+        return $stmt->rowCount() > 0;
     }
 }

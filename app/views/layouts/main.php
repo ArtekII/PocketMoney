@@ -19,7 +19,7 @@
         <?php endif; ?>
     </header>
 
-    <main class="container">
+    <main class="container<?= !empty($wide) ? ' container-wide' : '' ?>">
         <?= $content ?>
     </main>
 </body>

@@ -20,7 +20,7 @@ class AccueilController
         $idUser = (int) $user['id'];
 
         $mois = (string) ($this->app->request()->query['mois'] ?? date('Y-m'));
-        if (!preg_match('/^\d{4}-\d{2}$/', $mois)) {
+        if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mois)) {
             $mois = date('Y-m');
         }
 
@@ -45,6 +45,6 @@ class AccueilController
             'erreur' => $erreur,
         ], 'content');
 
-        $this->app->render('layouts/main', ['title' => 'Accueil']);
+        $this->app->render('layouts/main', ['title' => 'Accueil', 'wide' => true]);
     }
 }

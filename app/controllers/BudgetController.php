@@ -5,24 +5,36 @@ declare(strict_types=1);
 namespace app\controllers;
 
 use app\models\Budget;
-use Flight;
+use flight\Engine;
 
 class BudgetController
 {
-    public static function definir(): void
+    public function __construct(private Engine $app)
     {
-        $data = Flight::request()->data;
-        $mois = (string) ($data['mois'] ?? date('Y-m'));
-        $montant = (int) ($data['montant'] ?? 0);
-       $idUser = (int) ($_SESSION['user']['id'] ?? 0); 
+    }
 
-        if ($montant < 0 || !preg_match('/^\d{4}-\d{2}$/', $mois)) {
+    public function definir(): void
+    {
+        $data    = $this->app->request()->data;
+        $mois    = (string) ($data->mois ?? '');
+        $montant = (int) ($data->montant ?? -1);
+        $idUser  = (int) $_SESSION['user']['id'];
+
+        if ($montant < 0 || !preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mois)) {
             $_SESSION['erreur'] = 'Budget invalide.';
-            Flight::redirect('/accueil');
+            $this->app->redirect('/accueil');
             return;
         }
 
-        (new Budget(Flight::db()))->definir($idUser, $mois, $montant);
-        Flight::redirect('/accueil?mois=' . $mois);
+        $budgets = new Budget($this->app->db());
+        $budget  = $budgets->trouver($idUser, $mois);
+
+        if ($budget !== null && (int) $budget['cloture'] === 1) {
+            $_SESSION['erreur'] = 'Ce mois est clôturé : son budget ne peut plus être modifié.';
+        } else {
+            $budgets->definir($idUser, $mois, $montant);
+        }
+
+        $this->app->redirect('/accueil?mois=' . $mois);
     }
 }
