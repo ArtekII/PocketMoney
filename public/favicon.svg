@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <circle cx="16" cy="16" r="14" fill="#F2BE2C" stroke="#B9861A" stroke-width="2"/>
+  <circle cx="16" cy="16" r="9.5" fill="none" stroke="#B9861A" stroke-width="1.5"/>
+  <text x="16" y="20.5" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="11" fill="#7A5608">Ar</text>
+</svg>
