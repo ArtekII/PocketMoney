@@ -5,8 +5,6 @@ $ds = DIRECTORY_SEPARATOR;
 // Autoload ONCE
 require(__DIR__ . $ds . '..' . $ds . '..' . $ds . 'vendor' . $ds . 'autoload.php');
 
-use Flight;
-use PDO;
 
 session_start();
 

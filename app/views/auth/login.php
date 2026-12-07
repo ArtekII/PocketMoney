@@ -1,27 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<?php include __DIR__ . '/../partials/head.php'; ?>
+<section class="card">
+    <h1>Connexion</h1>
 
-<body>
+    <?php if (!empty($erreur)): ?>
+        <p class="alert"><?= htmlspecialchars($erreur) ?></p>
+    <?php endif; ?>
 
-<div class="container mt-5 text-center" style="max-width:400px;">
-    <h3>Login</h3>
+    <form action="/login" method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
 
-    <form action="/login" method="post">
-        <input
-            type="text"
-            name="user"
-            id="name"
-            class="form-control"
-            placeholder="Username"
-            required
-        >
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="<?= htmlspecialchars($email ?? '') ?>" autocomplete="email" required autofocus>
 
-        <button class="btn btn-primary mt-3 w-100">
-            Se connecter
-        </button>
+        <label for="mot_de_passe">Mot de passe</label>
+        <input type="password" id="mot_de_passe" name="mot_de_passe" autocomplete="current-password" required>
+
+        <button type="submit" class="btn">Se connecter</button>
     </form>
-</div>
 
-</body>
-</html>
+    <p class="switch">Pas encore de compte ? <a href="/register">Créer un compte</a></p>
+</section>
