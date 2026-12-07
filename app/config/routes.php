@@ -2,6 +2,9 @@
 
 use app\controllers\AccueilController;
 use app\controllers\AuthController;
+use app\controllers\BudgetController;
+use app\controllers\DepenseController;
+use app\controllers\HistoriqueController;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\CsrfMiddleware;
 use app\middlewares\SecurityHeadersMiddleware;
@@ -31,5 +34,15 @@ $router->group('', function (Router $router) {
 
     $router->get('/accueil', [AccueilController::class, 'index']);
     $router->post('/logout', [AuthController::class, 'logout']);
+
+    // Budget
+    $router->post('/budget/definir', [BudgetController::class, 'definir']);
+
+    // Dépenses
+    $router->post('/depenses', [DepenseController::class, 'ajouter']);
+    $router->post('/depenses/@id:[0-9]+/annuler', [DepenseController::class, 'annuler']);
+
+    // Historique
+    $router->get('/historique', [HistoriqueController::class, 'index']);
 
 }, [SecurityHeadersMiddleware::class, CsrfMiddleware::class, AuthMiddleware::class]);
