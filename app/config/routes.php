@@ -1,35 +1,35 @@
 <?php
 
+use app\controllers\AccueilController;
 use app\controllers\AuthController;
-use app\controllers\AdminController;
-use app\middlewares\SecurityHeadersMiddleware;
 use app\middlewares\AuthMiddleware;
+use app\middlewares\CsrfMiddleware;
+use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
 
-/** 
- * @var Router $router 
+/**
+ * @var Router $router
  * @var Engine $app
  */
 
 $router->group('', function (Router $router) use ($app) {
 
     $router->get('/', function () use ($app) {
-        $app->redirect('/login');
+        $app->redirect(isset($_SESSION['user']) ? '/accueil' : '/login');
     });
 
-    $router->get('/login', [AuthController::class, 'login']);
-    $router->post('/login', [AuthController::class, 'doLogin']);
-    $router->get('/logout', [AuthController::class, 'logout']);
+    $router->get('/login', [AuthController::class, 'showLogin']);
+    $router->post('/login', [AuthController::class, 'login']);
 
-}, [SecurityHeadersMiddleware::class]);
+    $router->get('/register', [AuthController::class, 'showRegister']);
+    $router->post('/register', [AuthController::class, 'register']);
 
-// Routes protégées
+}, [SecurityHeadersMiddleware::class, CsrfMiddleware::class]);
+
 $router->group('', function (Router $router) {
 
-    $router->get('/main', [AdminController::class, 'dashboard']);
-    // $router->('/main/messages', [MessageController::class, 'message']);
-}, [
-    SecurityHeadersMiddleware::class,
-    AuthMiddleware::class
-]);
+    $router->get('/accueil', [AccueilController::class, 'index']);
+    $router->post('/logout', [AuthController::class, 'logout']);
+
+}, [SecurityHeadersMiddleware::class, CsrfMiddleware::class, AuthMiddleware::class]);

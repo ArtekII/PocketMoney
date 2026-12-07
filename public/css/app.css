@@ -1,0 +1,59 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #f4f5f7;
+    color: #1f2933;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background: #fff;
+    border-bottom: 1px solid #e4e7eb;
+}
+.brand { font-weight: 700; color: #1f2933; text-decoration: none; }
+.logout { display: flex; gap: 0.75rem; align-items: center; margin: 0; }
+
+.container { max-width: 420px; margin: 3rem auto; padding: 0 1rem; }
+
+.card {
+    background: #fff;
+    border: 1px solid #e4e7eb;
+    border-radius: 8px;
+    padding: 2rem;
+}
+.card h1 { margin-top: 0; font-size: 1.5rem; }
+
+label { display: block; margin: 1rem 0 0.35rem; font-weight: 600; font-size: 0.9rem; }
+input[type="text"], input[type="email"], input[type="password"] {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #cbd2d9;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+input:focus { outline: 2px solid #2563eb; outline-offset: 1px; border-color: #2563eb; }
+input.invalid { border-color: #c81e1e; }
+
+.btn {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 0.7rem;
+    border: 0;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn:hover { background: #1d4ed8; }
+.btn-link { background: none; border: 0; color: #2563eb; cursor: pointer; font-size: 1rem; padding: 0; }
+
+.alert { padding: 0.75rem; border-radius: 6px; background: #fdecec; color: #9b1c1c; }
+.field-error { margin: 0.3rem 0 0; color: #c81e1e; font-size: 0.85rem; }
+.switch { margin-bottom: 0; text-align: center; font-size: 0.9rem; }
