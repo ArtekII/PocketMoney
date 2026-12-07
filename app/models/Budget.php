@@ -34,6 +34,27 @@ class Budget
         );
     }
 
+    /**
+     * One line per month for this user: budget, money spent, remaining balance, closed or not.
+     */
+    public function resumeParMois(int $idUser): array
+    {
+        $rows = $this->db->fetchAll(
+            'SELECT b.date_mois, b.montant, b.report_epargne, b.cloture,
+                    COALESCE(SUM(CASE WHEN m.annulee = 0 AND m.montant < 0 THEN -m.montant END), 0) AS depense,
+                    b.montant + b.report_epargne
+                        + COALESCE(SUM(CASE WHEN m.annulee = 0 THEN m.montant END), 0) AS solde
+             FROM budget_mensuel b
+             LEFT JOIN mouvement_monnaie m ON m.id_budget = b.id_budget
+             WHERE b.id_utilisateur = ?
+             GROUP BY b.id_budget
+             ORDER BY b.date_mois DESC',
+            [$idUser]
+        );
+
+        return array_map(fn($r) => $r->getData(), $rows);
+    }
+
     public function solde(int $idBudget): int
     {
         return (int) $this->db->fetchField(

@@ -86,3 +86,45 @@ input.invalid { border-color: #c81e1e; }
 
 .row-form { margin: 0; }
 .row-form button { background: none; border: 1px solid #cbd2d9; border-radius: 4px; padding: 0.2rem 0.5rem; cursor: pointer; }
+
+/* ---------- Navigation ---------- */
+.topbar .nav { display: flex; gap: 1rem; margin-right: auto; margin-left: 1.5rem; }
+.topbar .nav a { color: #52606d; text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+.topbar .nav a:hover { color: #1f2933; }
+.topbar .nav a.active { color: #1f2933; border-bottom-color: #2563eb; font-weight: 600; }
+
+/* ---------- Historique ---------- */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: flex-end;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: #f8f9fb;
+    border: 1px solid #e4e7eb;
+    border-radius: 6px;
+}
+.filtres label { margin: 0 0 0.3rem; }
+.filtres input[type="month"], .filtres input[type="text"] { padding: 0.45rem 0.6rem; font-size: 0.95rem; border: 1px solid #cbd2d9; border-radius: 6px; }
+.filtres-recherche { flex: 1 1 180px; }
+.filtres-recherche input { width: 100%; }
+.filtres .checkbox { display: flex; gap: 0.4rem; align-items: center; font-weight: 400; margin: 0; }
+.filtres-actions { display: flex; gap: 0.75rem; align-items: center; }
+.filtres-actions button { padding: 0.5rem 1rem; border: 0; border-radius: 6px; background: #2563eb; color: #fff; font-size: 0.95rem; cursor: pointer; }
+.filtres-actions button:hover { background: #1d4ed8; }
+
+.tableau { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+.tableau th { font-size: 0.85rem; color: #52606d; font-weight: 600; }
+.tableau td, .tableau th { padding: 0.45rem 0.4rem; border-bottom: 1px solid #e4e7eb; text-align: left; }
+.tableau .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tableau .annule td { text-decoration: line-through; opacity: 0.5; }
+.tableau .annule .badge { text-decoration: none; }
+
+.badge { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: #e4e7eb; color: #52606d; font-size: 0.75rem; }
+.resume-total { color: #52606d; }
+.resume-total strong { color: #1f2933; }
+.hint { font-size: 0.85rem; }
+.vide { color: #7b8794; }
+
+.pagination { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }

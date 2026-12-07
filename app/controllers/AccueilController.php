@@ -45,6 +45,6 @@ class AccueilController
             'erreur' => $erreur,
         ], 'content');
 
-        $this->app->render('layouts/main', ['title' => 'Accueil', 'wide' => true]);
+        $this->app->render('layouts/main', ['title' => 'Accueil', 'wide' => true, 'nav' => 'accueil']);
     }
 }

@@ -11,6 +11,13 @@
         <a href="/" class="brand">PocketMoney</a>
 
         <?php if (isset($_SESSION['user'])): ?>
+            <nav class="nav">
+                <a href="/accueil" class="<?= ($nav ?? '') === 'accueil' ? 'active' : '' ?>">Accueil</a>
+                <a href="/historique" class="<?= ($nav ?? '') === 'historique' ? 'active' : '' ?>">Historique</a>
+            </nav>
+        <?php endif; ?>
+
+        <?php if (isset($_SESSION['user'])): ?>
             <form action="/logout" method="post" class="logout">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                 <span><?= htmlspecialchars($_SESSION['user']['prenom']) ?></span>
