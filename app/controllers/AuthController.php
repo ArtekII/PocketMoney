@@ -145,6 +145,6 @@ class AuthController
     private function render(string $view, string $title, array $data = []): void
     {
         $this->app->render($view, $data, 'content');
-        $this->app->render('layouts/main', ['title' => $title]);
+        $this->app->render('layouts/main', ['title' => $title, 'auth' => true]);
     }
 }
